@@ -233,8 +233,8 @@ async function generateAnswer(audio, recordingPath, sessionId) {
             'ו-answer שהיא התשובה שתוקרא למתקשר.'
         },
         {
-          inline_data: {
-            mime_type: mimeType,
+          inlineData: {
+            mimeType: mimeType,
             data: audio.buffer.toString('base64')
           }
         }
