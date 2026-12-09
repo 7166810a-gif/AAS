@@ -243,13 +243,13 @@ async function generateAnswer(audio, recordingPath, sessionId) {
   ];
 
   const raw = await callGemini({
-    system_instruction: { parts: [{ text: systemPrompt }] },
+    systemInstruction: { parts: [{ text: systemPrompt }] },
     contents,
-    generation_config: {
+    generationConfig: {
       temperature: 0.3,
-      max_output_tokens: 350,
-      response_mime_type: 'application/json',
-      response_schema: {
+      maxOutputTokens: 350,
+      responseMimeType: 'application/json',
+      responseSchema: {
         type: 'OBJECT',
         properties: {
           transcript: { type: 'STRING' },
