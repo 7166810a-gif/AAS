@@ -7,7 +7,9 @@ const {
   isSafeRecordingPath,
   toYemotApiPath,
   timingSafeEqualText,
-  sessionIdFromParams
+  sessionIdFromParams,
+  audioMimeType,
+  parseAssistantTurn
 } = require('../src/server');
 
 test('formats an IVR text response', () => {
@@ -42,8 +44,30 @@ test('compares access keys without accepting empty values', () => {
   assert.equal(timingSafeEqualText('', ''), false);
 });
 
-test('extracts a session identifier from the call id', () => {
+test('extracts call ids with common Yemot parameter names', () => {
   assert.equal(sessionIdFromParams({ call_id: 'call-123' }), 'call-123');
+  assert.equal(sessionIdFromParams({ ApiCallId: 'call-456' }), 'call-456');
   assert.equal(sessionIdFromParams({ phone: '0501234567' }), '0501234567');
   assert.equal(sessionIdFromParams({}), null);
+});
+
+test('identifies audio MIME types from file extensions', () => {
+  assert.equal(audioMimeType('07/api/005.wav', ''), 'audio/wav');
+  assert.equal(audioMimeType('07/api/005.mp3', ''), 'audio/mpeg');
+  assert.equal(audioMimeType('07/api/005.ogg', 'application/octet-stream'), 'audio/ogg');
+});
+
+test('prefers a valid audio content type from Yemot', () => {
+  assert.equal(audioMimeType('07/api/005.wav', 'audio/wav; charset=binary'), 'audio/wav');
+});
+
+test('parses structured Gemini output', () => {
+  assert.deepEqual(parseAssistantTurn('{"transcript":"מה השעה?","answer":"השעה היא עשר."}'), {
+    transcript: 'מה השעה?',
+    answer: 'השעה היא עשר.'
+  });
+});
+
+test('rejects an incomplete Gemini answer', () => {
+  assert.throws(() => parseAssistantTurn('{"transcript":"שלום","answer":""}'));
 });

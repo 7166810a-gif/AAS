@@ -9,7 +9,7 @@ services:
     healthCheckPath: /health
     autoDeploy: true
     envVars:
-      - key: OPENAI_API_KEY
+      - key: GEMINI_API_KEY
         sync: false
       - key: YEMOT_TOKEN
         sync: false
@@ -17,9 +17,7 @@ services:
         generateValue: true
       - key: ADMIN_PASSWORD
         generateValue: true
-      - key: OPENAI_CHAT_MODEL
-        value: gpt-4o-mini
-      - key: OPENAI_TRANSCRIBE_MODEL
-        value: gpt-4o-mini-transcribe
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
       - key: YEMOT_API_BASE
         value: https://www.call2all.co.il/ym/api
